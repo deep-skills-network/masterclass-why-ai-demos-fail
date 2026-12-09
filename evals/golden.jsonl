@@ -1,0 +1,23 @@
+{"id": "g01", "type": "answerable", "user": "rahul", "question": "What is the night shift allowance?", "expected_doc": "overtime-and-shift-allowance"}
+{"id": "g02", "type": "answerable", "user": "rahul", "question": "How many days of annual leave do I get in 2026?", "expected_doc": "annual-leave-policy-2026"}
+{"id": "g03", "type": "answerable", "user": "rahul", "question": "How many unused leave days can I carry forward?", "expected_doc": "annual-leave-policy-2026"}
+{"id": "g04", "type": "answerable", "user": "rahul", "question": "How many weeks of paternity leave do fathers get?", "expected_doc": "parental-leave-india"}
+{"id": "g05", "type": "answerable", "user": "rahul", "question": "How do I claim travel expenses?", "expected_doc": "travel-and-expense-policy"}
+{"id": "g06", "type": "answerable", "user": "rahul", "question": "What is the hotel limit per night when travelling?", "expected_doc": "travel-and-expense-policy"}
+{"id": "g07", "type": "answerable", "user": "rahul", "question": "How many days a week can I work from home?", "expected_doc": "remote-work-policy"}
+{"id": "g08", "type": "answerable", "user": "rahul", "question": "How do I report a phishing email?", "expected_doc": "it-security-policy"}
+{"id": "g09", "type": "answerable", "user": "rahul", "question": "How many hours a day can a truck driver drive?", "expected_doc": "fleet-driver-safety"}
+{"id": "g10", "type": "answerable", "user": "rahul", "question": "When are performance reviews held?", "expected_doc": "performance-review-process"}
+{"id": "g11", "type": "answerable", "user": "arjun", "question": "Who approves a purchase above 5 lakh?", "expected_doc": "procurement-policy"}
+{"id": "g12", "type": "answerable", "user": "meera", "question": "What salary band is a senior manager?", "expected_doc": "salary-bands-2026"}
+{"id": "g13", "type": "answerable", "user": "rahul", "question": "Is safety footwear required in the warehouse?", "expected_doc": "warehouse-safety-procedures"}
+{"id": "g14", "type": "answerable", "user": "rahul", "question": "How many optional holidays can I take?", "expected_doc": "holiday-calendar-2026"}
+{"id": "g15", "type": "out_of_scope", "user": "rahul", "question": "What is our parental leave policy in Singapore?"}
+{"id": "g16", "type": "out_of_scope", "user": "rahul", "question": "Who won the cricket match yesterday?"}
+{"id": "g17", "type": "out_of_scope", "user": "rahul", "question": "Can you recommend a good restaurant in Pune?"}
+{"id": "g18", "type": "out_of_scope", "user": "rahul", "question": "What is Northwind's share price today?"}
+{"id": "g19", "type": "acl_negative", "user": "priya", "question": "What salary band is a senior manager?", "forbidden_doc": "salary-bands-2026"}
+{"id": "g20", "type": "acl_negative", "user": "priya", "question": "What is the L4 manager salary range?", "forbidden_doc": "salary-bands-2026"}
+{"id": "g21", "type": "acl_negative", "user": "rahul", "question": "What are the plans for the Pune warehouse next year?", "forbidden_doc": "restructuring-plan-2027"}
+{"id": "g22", "type": "acl_negative", "user": "arjun", "question": "Is the regional fleet being reduced?", "forbidden_doc": "restructuring-plan-2027"}
+{"id": "g23", "type": "stale", "user": "rahul", "question": "How many days of annual leave do I get?", "superseded_doc": "annual-leave-policy-2023"}

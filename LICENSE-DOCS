@@ -1,0 +1,23 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 Sanjay Negi
+
+This licence covers the written and sample content in this repository:
+README.md, the guide/ folder (including the exercises), CHANGELOG.md, and the
+sample data in corpus/, evals/, config.json and users.json. The code is
+covered by LICENSE (MIT) instead.
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format.
+  - Adapt: remix, transform and build upon the material.
+
+Under these terms:
+  - Attribution: give appropriate credit ("Sanjay Negi, SkillUp with Sanjay"),
+    link to this licence, and indicate if changes were made.
+  - NonCommercial: you may not use the material for commercial purposes,
+    for example in a paid course, paid workshop or paid publication.
+
+Using the guide to learn, or sharing it with your team at work, is fine.
+
+This is a summary. The full legal code is at:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode

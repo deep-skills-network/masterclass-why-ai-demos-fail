@@ -1,0 +1,25 @@
+[project]
+name = "northwind-demo"
+version = "1.0.0"
+description = "Northwind policy assistant: why AI demos fail in production, and the controls that fix them"
+readme = "README.md"
+authors = [{ name = "Sanjay Negi" }]
+requires-python = ">=3.10"
+dependencies = []  # standard library only, on purpose
+
+[project.scripts]
+northwind = "northwind.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "northwind"
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

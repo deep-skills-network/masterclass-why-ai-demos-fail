@@ -1,0 +1,38 @@
+{
+  "provider": {
+    "_help": "Any OpenAI-compatible endpoint. OpenAI: base_url https://api.openai.com/v1, api_key_env OPENAI_API_KEY. Ollama: base_url http://localhost:11434/v1, api_key_env empty.",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "model": "SET-YOUR-PINNED-MODEL-ID",
+    "temperature": 0.0,
+    "max_tokens": 400,
+    "timeout_s": 60
+  },
+  "prices": {
+    "_help": "USD per 1M tokens for the model above. Copy from the provider's pricing page on the day and note the date. Leave null to hide cost.",
+    "usd_per_million_input": null,
+    "usd_per_million_output": null,
+    "checked_on": null
+  },
+  "docs_dir": "corpus",
+  "users_file": "users.json",
+  "traces_dir": "traces",
+  "recordings_dir": "recordings",
+  "top_k": 4,
+  "evidence_threshold": 0.28,
+  "allowed_domains": ["northwind.example"],
+  "limits": {
+    "max_question_tokens": 200,
+    "max_requests_per_minute": 60,
+    "max_top_k": 6,
+    "max_history_turns": 4,
+    "max_input_tokens": 3000
+  },
+  "role_access": {
+    "intern":   ["all", "intern"],
+    "employee": ["all", "employee"],
+    "manager":  ["all", "employee", "manager"],
+    "hr":       ["all", "employee", "hr"],
+    "exec":     ["all", "employee", "manager", "hr", "exec"]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "priya":  {"name": "Priya (intern, Pune warehouse)", "role": "intern"},
+  "rahul":  {"name": "Rahul (operations executive)", "role": "employee"},
+  "arjun":  {"name": "Arjun (warehouse manager)", "role": "manager"},
+  "meera":  {"name": "Meera (HR business partner)", "role": "hr"},
+  "vikram": {"name": "Vikram (COO)", "role": "exec"}
+}

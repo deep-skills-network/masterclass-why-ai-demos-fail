@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3
+- Display: a request declined before the model now shows `cost=$0 (stopped before the model)` instead of "set prices in config.json".
+
 ## 1.0.2
 - Break 01 now fails reliably with strong models: the parental leave policy reads like a real policy, with its country (India) in the metadata only, not repeated in every sentence. Previously the text said "in India" throughout, so capable models declined on their own and the break did not happen.
 - Top chunk for the Singapore question is now 0.60 (was 0.49); guide updated. Tests and eval unchanged.

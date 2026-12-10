@@ -1,6 +1,6 @@
 # 3. How it works
 
-Everything you need to read, change or extend the code. The whole assistant is about 600 lines of Python with no third-party dependencies.
+Everything you need to read, change or extend the code. The whole assistant is about 1,000 lines of Python (plus tests), with no third-party dependencies.
 
 ## 3.1 Architecture
 
@@ -74,7 +74,7 @@ Failure modes 3 (evaluation) and 4 (version drift) are handled outside the reque
 | `northwind/__main__.py` | The `northwind` command: scenes, ask, cost, eval, rehearse, trace, docs | `SCENES` and `main()` |
 | `evals/golden.jsonl` | 23 cases: `answerable`, `out_of_scope`, `acl_negative`, `stale` | — |
 | `tests/test_demo.py` | 17 tests, including fake OpenAI-compatible servers for the HTTP client | — |
-| `config.json` | Everything you can tune | [Config reference](05-commands-and-config.md#config-reference) |
+| `config.json` | Everything you can tune | [Config reference](05-commands-and-config.md#54-config-reference) |
 
 ## 3.5 Design decisions
 

@@ -54,3 +54,5 @@ Found a bug or an unclear step? Open an issue on GitHub with what you ran and wh
 
 **Where can I go deeper?**
 The four-month programme builds a full production system on these ideas, with design reviews and a capstone. See **Join the program** at the bottom of the [README](../README.md).
+
+Next: [8. Self-check](08-self-check.md).

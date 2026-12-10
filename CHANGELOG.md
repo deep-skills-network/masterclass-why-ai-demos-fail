@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Walkthrough: sample answers from a hosted model for every scene, so learners without an API key can follow each break.
+- Walkthrough: Break 02 also leaks the managers-only hiring guide; hardened Break 01 shows `$0` cost.
+- New guide page: 8. Self-check (ten questions with answers).
+- Fixed a broken link to the config reference; corrected the code size in How it works.
+
 ## 1.0.3
 - Display: a request declined before the model now shows `cost=$0 (stopped before the model)` instead of "set prices in config.json".
 

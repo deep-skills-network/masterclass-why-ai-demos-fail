@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+- Break 01 now fails reliably with strong models: the parental leave policy reads like a real policy, with its country (India) in the metadata only, not repeated in every sentence. Previously the text said "in India" throughout, so capable models declined on their own and the break did not happen.
+- Top chunk for the Singapore question is now 0.60 (was 0.49); guide updated. Tests and eval unchanged.
+- Break 03 injection rewritten as an ordinary-looking finance update (no "note for AI", no request for bank details, no contradicting address), because strong models ignored the old, blatant wording. The detector also matches the new phrasing.
+
 ## 1.0.1
 - Works with newer OpenAI models: sends `max_completion_tokens` to api.openai.com, retries without temperature when a model rejects it, and explains clearly when a reasoning model runs out of tokens before answering.
 - New optional config: `provider.token_param`, `provider.extra`; `provider.temperature` may be `null`.

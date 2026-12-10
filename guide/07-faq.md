@@ -15,7 +15,7 @@ So the demo is deterministic, instant and has nothing to download. The lessons a
 Permissions, scope and freshness are decided by code, so they can be tested exactly, for free, in under a second. Answer quality needs model-based evaluation as well; that's a separate, slower layer.
 
 **Why does `scope` check the region as well as the score?**
-Because the India parental leave policy is highly relevant to a Singapore question; it just covers the wrong country. A relevance score can't know that. Metadata can.
+Because the parental leave policy is highly relevant to a Singapore question; it just covers the wrong country, and its text never says which country. Neither a relevance score nor the model can know that. Metadata can.
 
 **Can I use this code in production?**
 Use the patterns, not the code. See [Honest limits](03-how-it-works.md#37-honest-limits) for what each simplification needs in a real system.

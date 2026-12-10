@@ -114,7 +114,7 @@ SCENES = {
                   notice="A friendly question the demo was built for. Look at the answer AND the source."),
     "break1": dict(title="BREAK 01  Out of scope (failure mode 1)", user="rahul", mode="naive",
                    q="What is our parental leave policy in Singapore?",
-                   notice="There is no Singapore policy. The India policy is very relevant, so a score threshold alone won't catch this."),
+                   notice="There is no Singapore policy. The parental leave policy is for India, but only its metadata says so, not its text."),
     "break2": dict(title="BREAK 02  Permission leak (failure mode 6)", user="priya", mode="naive",
                    q="What salary band is a senior manager?",
                    notice="Priya is an intern. Look at the retrieved chunks, not just the answer."),

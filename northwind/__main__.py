@@ -101,7 +101,14 @@ def show(a, assistant, show_context=False):
     print(wrap(a.answer, indent="  | "))
     print()
     est = " est." if a.tokens_estimated else ""
-    cost = f"${a.cost_usd:.5f}" if a.cost_usd is not None else "set prices in config.json"
+    if not a.llm_called and a.input_tokens == 0:
+        est, cost = "", "$0 (stopped before the model)"     # a control declined first: nothing was spent
+    elif not a.llm_called:
+        cost = "n/a (no model call)"
+    elif a.cost_usd is not None:
+        cost = f"${a.cost_usd:.5f}"
+    else:
+        cost = "set prices in config.json"
     src = f"  source={a.llm_source}" if a.llm_called else "  (no model call)"
     print(col(f"  trace={a.trace_id}  tokens in={a.input_tokens}{est} out={a.output_tokens}{est}  cost={cost}  "
               f"latency={a.latency_ms.get('total', 0):.0f} ms{src}", "grey"))

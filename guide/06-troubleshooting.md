@@ -20,7 +20,7 @@ You're behind a corporate proxy or firewall. Try another network (a phone hotspo
 
 You're running uv from the wrong folder. `cd` into the repo folder (the one containing `pyproject.toml`) and try again.
 
-### `13 passed` but with warnings
+### `17 passed` but with warnings
 
 Warnings don't matter. Only failures do.
 
@@ -70,6 +70,14 @@ The API key isn't reaching the program.
 - Did you use `uv run --env-file .env ...`, or set the variable in this terminal?
 - Is the variable name in `.env` the same as `provider.api_key_env` in `config.json`?
 - Is the key still valid in your provider's console?
+
+### `Unsupported parameter: 'max_tokens'` or `'temperature' does not support 0`
+
+Newer OpenAI models (reasoning models) only accept `max_completion_tokens` and their default temperature. Since version 1.0.1 the demo handles both automatically: update with `git pull` (or check out the latest tag) and run again. To skip the automatic retry, set `"temperature": null` in `config.json`.
+
+### `The model used all ... completion tokens before writing an answer`
+
+Reasoning models spend completion tokens on hidden reasoning before they answer. Raise `provider.max_tokens` to 2000 or more, or add `"extra": {"reasoning_effort": "low"}` if your model supports that setting. For this demo a fast non-reasoning chat model is a better fit: cheaper, quicker, and it accepts temperature 0.
 
 ### `HTTP 404` from a hosted provider, mentioning the model
 

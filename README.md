@@ -39,7 +39,7 @@ cd masterclass-why-ai-demos-fail
 
 # 3. Set up and check
 uv sync            # creates .venv with Python 3.12 and installs everything
-uv run pytest      # expect: 13 passed
+uv run pytest      # expect: 17 passed
 
 # 4. Try it (no model needed yet)
 uv run northwind docs
@@ -84,7 +84,7 @@ Running everything without a model costs nothing. With a hosted model, one full 
 northwind/     the assistant: corpus.py, retriever.py, pipeline.py, llm.py, evals.py, __main__.py (CLI)
 corpus/        18 synthetic policy documents (front matter: allowed_roles, status, region)
 evals/         golden.jsonl: 23 test questions
-tests/         13 automated tests (no network)
+tests/         17 automated tests (no network)
 guide/         the documentation above
 config.json    model, prices, thresholds, limits, who may see what
 users.json     five demo users with roles

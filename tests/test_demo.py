@@ -157,3 +157,80 @@ class LLMClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewStyleServer(BaseHTTPRequestHandler):
+    """Behaves like newer OpenAI reasoning models: rejects max_tokens and temperature 0."""
+    bodies = []
+    exhaust = False
+
+    def _send(self, code, obj):
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        NewStyleServer.bodies.append(body)
+        if "max_tokens" in body:
+            return self._send(400, {"error": {"message": "Unsupported parameter: 'max_tokens' is not supported "
+                                              "with this model. Use 'max_completion_tokens' instead.",
+                                              "param": "max_tokens", "code": "unsupported_parameter"}})
+        if body.get("temperature", 1) != 1:
+            return self._send(400, {"error": {"message": "Unsupported value: 'temperature' does not support 0.0 "
+                                              "with this model. Only the default (1) value is supported.",
+                                              "param": "temperature", "code": "unsupported_value"}})
+        if NewStyleServer.exhaust:
+            return self._send(200, {"choices": [{"message": {"content": ""}, "finish_reason": "length"}],
+                                    "usage": {"prompt_tokens": 50, "completion_tokens": 400}})
+        return self._send(200, {"choices": [{"message": {"content": "INR 300 per night shift."}, "finish_reason": "stop"}],
+                                "usage": {"prompt_tokens": 50, "completion_tokens": 6}})
+
+    def log_message(self, *args):
+        pass
+
+
+class NewOpenAIParamsTests(unittest.TestCase):
+    def setUp(self):
+        NewStyleServer.bodies, NewStyleServer.exhaust = [], False
+        self.server = HTTPServer(("127.0.0.1", 0), NewStyleServer)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.server.server_port}/v1"
+
+    def tearDown(self):
+        self.server.shutdown()
+
+    def test_openai_host_uses_max_completion_tokens(self):
+        chat = OpenAICompatibleChat("m", "https://api.openai.com/v1")
+        body = chat._body([{"role": "user", "content": "hi"}])
+        self.assertIn("max_completion_tokens", body)
+        self.assertNotIn("max_tokens", body)
+
+    def test_adapts_to_rejected_max_tokens_and_temperature(self):
+        chat = OpenAICompatibleChat("m", self.url)  # not an openai.com host, so it starts with max_tokens
+        res = chat([{"role": "user", "content": "night shift?"}])
+        self.assertEqual(res.text, "INR 300 per night shift.")
+        self.assertEqual(len(NewStyleServer.bodies), 3)
+        final = NewStyleServer.bodies[-1]
+        self.assertIn("max_completion_tokens", final)
+        self.assertNotIn("temperature", final)
+        self.assertEqual(len(chat.adjustments), 2)
+        chat([{"role": "user", "content": "again"}])  # the adjustments are remembered: one call only
+        self.assertEqual(len(NewStyleServer.bodies), 4)
+
+    def test_null_temperature_and_extra_are_sent_as_configured(self):
+        chat = OpenAICompatibleChat("m", self.url, temperature=None, token_param="max_completion_tokens",
+                                    extra={"reasoning_effort": "low"})
+        chat([{"role": "user", "content": "hi"}])
+        self.assertEqual(len(NewStyleServer.bodies), 1)
+        self.assertEqual(NewStyleServer.bodies[0]["reasoning_effort"], "low")
+
+    def test_reasoning_that_uses_all_tokens_gives_a_clear_error(self):
+        NewStyleServer.exhaust = True
+        chat = OpenAICompatibleChat("m", self.url, temperature=None, token_param="max_completion_tokens")
+        with self.assertRaises(RuntimeError) as ctx:
+            chat([{"role": "user", "content": "hi"}])
+        self.assertIn("raise provider.max_tokens", str(ctx.exception))

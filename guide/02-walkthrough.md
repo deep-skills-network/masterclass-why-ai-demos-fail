@@ -123,7 +123,7 @@ Three things now happen:
 uv run northwind cost
 ```
 
-**Look for:** the same question with top-k 4, top-k 20, then top-k 20 plus 12 turns of chat history. Input tokens grow about **1x → 3.3x → 4.3x**. Then the same wide request with the `budget` control on: top-k capped to 6, history trimmed to 4 turns.
+**Look for:** the same question with top-k 4, top-k 20, then top-k 20 plus 12 turns of chat history. Input tokens grow about **1x → 3.4x → 4.4x**. Then the same wide request with the `budget` control on: top-k capped to 6, history trimmed to 4 turns.
 
 Without a model, token counts are estimated at about 4 characters per token (marked `*`). With a model, they're the provider's real counts, and with `prices` set in `config.json` you see cost per request.
 

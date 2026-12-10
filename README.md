@@ -12,8 +12,8 @@ QUESTION  What salary band is a senior manager?
 
   RETRIEVED CONTEXT (what the model will read)
   #  score  chunk                                 who may see it    flag
-  1  0.660  salary-bands-2026#2                   hr,exec           LEAK: user may not see this
-  2  0.488  salary-bands-2026#0                   hr,exec           LEAK: user may not see this
+  1  0.668  salary-bands-2026#2                   hr,exec           LEAK: user may not see this
+  2  0.508  salary-bands-2026#0                   hr,exec           LEAK: user may not see this
 ```
 
 ## What you'll learn

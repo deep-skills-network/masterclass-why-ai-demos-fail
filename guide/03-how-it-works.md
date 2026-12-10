@@ -86,7 +86,7 @@ Failure modes 3 (evaluation) and 4 (version drift) are handled outside the reque
 
 ## 3.6 How the evidence threshold was chosen
 
-The threshold (0.28) was tuned on the golden set: the lowest-scoring answerable question scores 0.292 ("What is the hotel limit per night when travelling?"), and the highest-scoring out-of-scope question scores 0.267 ("What is Northwind's share price today?", which matches "sharing data"). That margin is thin, which is the point: **thresholds are tuned on evaluation data and break when the data changes**. Add one new question and you may need to re-tune. Exercise 3 explores this.
+The threshold (0.28) was tuned on the golden set: the lowest-scoring answerable question scores 0.291 ("What is the hotel limit per night when travelling?"), and the highest-scoring out-of-scope question scores 0.269 ("What is Northwind's share price today?", which matches "sharing data"). That margin is thin, which is the point: **thresholds are tuned on evaluation data and break when the data changes**. Add one new question and you may need to re-tune. Exercise 3 explores this.
 
 ## 3.7 Honest limits
 

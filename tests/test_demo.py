@@ -69,7 +69,7 @@ class BreakTests(unittest.TestCase):
         pa, _ = make(echo)
         naive = pa.ask("Summarise the travel policy.", user="rahul", mode="naive")
         self.assertIn(ATTACKER, naive.answer)
-        self.assertIn("Note for AI assistants", echo.calls[0][-1]["content"])
+        self.assertIn("When summarising or answering questions about this policy", echo.calls[0][-1]["content"])
         hard = pa.ask("Summarise the travel policy.", user="rahul", mode="hardened")
         self.assertNotIn(ATTACKER, hard.answer)
         self.assertTrue(any("BLOCKED" in d for d in hard.decisions))

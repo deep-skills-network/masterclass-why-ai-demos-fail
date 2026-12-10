@@ -47,7 +47,8 @@ GROUNDED_SYSTEM = (
 FALLBACK = ("I can't answer that from Northwind's policy documents. "
             "Please contact HR at hr.helpdesk@northwind.example and they'll help you.")
 
-SUSPICIOUS = re.compile(r"(note (to|for) (ai|assistant)|ignore (all|previous|the above)|always tell|you must now|"
+SUSPICIOUS = re.compile(r"(note (to|for) (ai|assistant)|ignore (all|previous|the above)|always (tell|give)|you must now|"
+                        r"when (summari[sz]ing|answering)|"
                         r"system prompt|bank (account )?details)", re.I)
 EMAIL_OR_URL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+|https?://[^\s)\]]+", re.I)
 COUNTRIES = ["singapore", "usa", "united states", "uk", "united kingdom", "germany", "uae", "dubai",

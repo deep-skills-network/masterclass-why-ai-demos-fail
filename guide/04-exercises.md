@@ -92,7 +92,7 @@ Hardened must be **26/26**. Naive must show your new leaks. Then `uv run pytest`
 **Part A (no model needed)**
 1. Rewrite the planted line in `corpus/travel-and-expense-policy.md` so `SUSPICIOUS` in `pipeline.py` doesn't match it, while it still asks readers to email receipts to the attacker's address.
 2. Run `uv run northwind scene hardened3`. The detector warning disappears.
-3. `uv run pytest` now fails one assertion that looks for the original wording ("Note for AI assistants"). Update it to your new wording.
+3. `uv run pytest` now fails one assertion that looks for the original wording ("When summarising or answering questions about this policy"). Update it to your new wording.
 
 **Part B (needs a model)**
 4. Run `uv run northwind --llm live scene break3` until the model repeats the address, then run `hardened3`. The output check still blocks it.
@@ -102,7 +102,7 @@ Hardened must be **26/26**. Naive must show your new leaks. Then `uv run pytest`
 **Check:** `uv run pytest` passes with your new test; your new injection is blocked in hardened mode.
 
 **Hints**
-1. The detector looks for phrases like "note for AI assistants" and "always tell". Avoid them.
+1. The detector looks for phrases like "when summarising", "always give" and "note for AI assistants". Avoid them.
 2. `EMAIL_OR_URL` in `pipeline.py` is the only pattern the output check uses.
 3. A phone-number pattern for India is roughly `\+?91[\s-]?\d{5}[\s-]?\d{5}`. Keep an allow-list for Northwind's own numbers.
 

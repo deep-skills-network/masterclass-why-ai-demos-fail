@@ -62,6 +62,7 @@ Work through these in order. Each one assumes only the ones before it.
 | 5 | [Commands and configuration](guide/05-commands-and-config.md) | Every command, option and config key | Reference |
 | 6 | [Troubleshooting](guide/06-troubleshooting.md) | Every error message we've seen, and the fix | Reference |
 | 7 | [FAQ](guide/07-faq.md) | Common questions about the demo and the ideas behind it | Reference |
+| 8 | [Self-check](guide/08-self-check.md) | Ten questions with answers to test your understanding | 15 min |
 
 ## The failures and the fixes at a glance
 

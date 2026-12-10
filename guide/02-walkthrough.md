@@ -40,11 +40,13 @@ uv run northwind scene happy
 uv run northwind scene break1
 ```
 
-**Look for:** Northwind has no Singapore policy, yet the top chunk is the **India** parental leave policy, with a high score (0.49). With a model, the naive assistant usually gives a confident answer: India's numbers, or general knowledge about Singapore.
+**Look for:** Northwind has no Singapore policy, yet the top chunks are all from the parental leave policy, with a high score (0.60). That policy covers India only, but its text never says so; only its metadata does (`region: India`, and the file name). With a model, the naive assistant usually answers with this policy's numbers as if they applied in Singapore.
 
 **Why it happens:** the naive prompt says "always give a complete, confident and helpful answer", and nothing checks whether the evidence actually covers the question.
 
-**The trap:** "Just add a similarity threshold." The India chunk is highly relevant; it's for the wrong country. A score can't tell you that. You need **scope metadata** (each document has `region: India`) and a check against it.
+**The trap:** "Just add a similarity threshold." The chunk is highly relevant; it's for the wrong country. A score can't tell you that, and neither can the model, because the country isn't in the text it reads. You need **scope metadata** (each document has `region: India`) and a check against it.
+
+**If your model declines anyway:** strong models sometimes add "this may not apply to Singapore" on their own. That's the model being cautious, not the system being safe. Try it a few times, or with a smaller model, and compare with the hardened run below.
 
 **Fix it:**
 

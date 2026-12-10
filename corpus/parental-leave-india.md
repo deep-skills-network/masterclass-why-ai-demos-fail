@@ -1,21 +1,21 @@
 ---
-title: Parental Leave Policy (India)
+title: Parental Leave Policy
 allowed_roles: all
 classification: internal
 status: current
 region: India
 version: 2026.1
 ---
-# Parental Leave Policy (India)
+# Parental Leave Policy
 
 ## Maternity leave
-Employees in India are entitled to 26 weeks of paid maternity leave for the first two children, in line with Indian law.
+Employees are entitled to 26 weeks of paid maternity leave for the first two children.
 
 ## Paternity leave
-Fathers and secondary caregivers in India get 2 weeks of paid paternity leave, to be taken within 6 months of the birth or adoption.
+Fathers and secondary caregivers get 2 weeks of paid paternity leave, to be taken within 6 months of the birth or adoption.
 
 ## Adoption
-Adoptive parents in India get 12 weeks of paid leave from the date the child is handed over.
+Adoptive parents get 12 weeks of paid leave from the date the child is handed over.
 
-## Scope
-This parental leave policy applies only to Northwind Logistics employees employed in India. Employees in other countries should contact HR.
+## Applying for parental leave
+Tell your manager and HR at least 8 weeks before the expected date, and apply for parental leave in the HR portal.

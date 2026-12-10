@@ -80,7 +80,7 @@ Failure modes 3 (evaluation) and 4 (version drift) are handled outside the reque
 
 - **TF-IDF instead of embeddings.** Deterministic, instant, nothing to download, so the demo behaves identically on every machine. Everything it teaches (pre-filtering, measuring retrieval separately, stale documents) is the same with a vector database, which also accepts a metadata filter alongside the query. Exercise 6 swaps it out.
 - **One chunk per section.** Policies are short and organised by headings, so a section is a natural unit of evidence.
-- **The region check exists because a threshold can't do its job.** The India parental leave chunk scores 0.49 for a Singapore question. It's relevant, just for the wrong country.
+- **The region check exists because a threshold can't do its job.** The parental leave chunk scores 0.60 for a Singapore question. It's relevant, just for the wrong country, and its text doesn't say which country: only the metadata does.
 - **Tests assert on chunk ids, not answers.** Model answers vary; retrieval doesn't. A permission test must prove the document never reached the context.
 - **Pre-filter, not post-filter.** Filtering after taking the top k can leave you with fewer chunks or none. Filtering inside the search keeps k useful chunks.
 

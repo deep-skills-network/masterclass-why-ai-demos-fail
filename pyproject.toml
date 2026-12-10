@@ -1,6 +1,6 @@
 [project]
 name = "northwind-demo"
-version = "1.0.1"
+version = "1.0.2"
 description = "Northwind policy assistant: why AI demos fail in production, and the controls that fix them"
 readme = "README.md"
 authors = [{ name = "Sanjay Negi" }]

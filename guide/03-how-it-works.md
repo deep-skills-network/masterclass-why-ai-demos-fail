@@ -73,7 +73,7 @@ Failure modes 3 (evaluation) and 4 (version drift) are handled outside the reque
 | `northwind/evals.py` | Golden-set checks, run before the model | `run_eval()` |
 | `northwind/__main__.py` | The `northwind` command: scenes, ask, cost, eval, rehearse, trace, docs | `SCENES` and `main()` |
 | `evals/golden.jsonl` | 23 cases: `answerable`, `out_of_scope`, `acl_negative`, `stale` | — |
-| `tests/test_demo.py` | 13 tests, including a fake OpenAI-compatible server for the HTTP client | — |
+| `tests/test_demo.py` | 17 tests, including fake OpenAI-compatible servers for the HTTP client | — |
 | `config.json` | Everything you can tune | [Config reference](05-commands-and-config.md#config-reference) |
 
 ## 3.5 Design decisions

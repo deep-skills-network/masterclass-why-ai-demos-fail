@@ -75,8 +75,10 @@ The exit code is 0 when everything passes and 1 otherwise.
 | `provider.base_url` | OpenAI's API | Any OpenAI-compatible endpoint, ending in `/v1` |
 | `provider.api_key_env` | `OPENAI_API_KEY` | Name of the **environment variable** that holds the key. Empty for Ollama |
 | `provider.model` | `SET-YOUR-PINNED-MODEL-ID` | Model id. While it starts with `SET-`, no model is called |
-| `provider.temperature` | 0.0 | Sampling temperature |
-| `provider.max_tokens` | 400 | Maximum answer length |
+| `provider.temperature` | 0.0 | Sampling temperature. Use `null` for reasoning models that only accept their default; otherwise the demo detects the rejection and retries without it (one extra call per run) |
+| `provider.max_tokens` | 400 | Maximum answer length. Reasoning models spend part of it on hidden reasoning, so use 2000 or more for them |
+| `provider.token_param` | `auto` | Request field for the limit: `auto` sends `max_completion_tokens` to api.openai.com and `max_tokens` elsewhere, and switches if the server rejects it. Or set either name explicitly |
+| `provider.extra` | none | Optional object merged into every request, for example `{"reasoning_effort": "low"}`. Only use fields your provider documents |
 | `provider.timeout_s` | 60 | Seconds before a call fails. Raise to 120 or more for slow local models |
 | `prices.usd_per_million_input` / `_output` | null | Your model's prices. Null hides cost |
 | `prices.checked_on` | null | The date you copied the prices. Prices change |
@@ -125,7 +127,7 @@ One JSON object per line in `evals/golden.jsonl`:
 ## 5.7 Running the tests
 
 ```powershell
-uv run pytest            # all 13
+uv run pytest            # all 17
 uv run pytest -k acl     # only tests with "acl" in the name
 uv run pytest -v         # one line per test
 ```

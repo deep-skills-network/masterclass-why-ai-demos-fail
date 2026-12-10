@@ -45,7 +45,7 @@ uv sync
 uv run pytest
 ```
 
-Expected last line: `13 passed`. Then:
+Expected last line: `17 passed`. Then:
 
 ```powershell
 uv run northwind docs
@@ -106,6 +106,7 @@ Local models are slower (5–30 seconds per answer on a laptop) and follow the p
    }
    ```
    For another OpenAI-compatible provider, change `base_url` and the name in `api_key_env`.
+   Reasoning models (they reject temperature 0) also need `"temperature": null` and `"max_tokens": 2000`. A fast non-reasoning chat model suits this demo better.
 4. Optional: copy that model's prices (US dollars per million input and output tokens) from the provider's pricing page into `"prices"`, with today's date in `checked_on`. The demo then shows a cost for every request.
 5. Test it, loading the key from `.env`:
    ```powershell

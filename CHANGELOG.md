@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+- Works with newer OpenAI models: sends `max_completion_tokens` to api.openai.com, retries without temperature when a model rejects it, and explains clearly when a reasoning model runs out of tokens before answering.
+- New optional config: `provider.token_param`, `provider.extra`; `provider.temperature` may be `null`.
+- 4 new tests (17 in total).
+
 ## 1.0.0
 - First public release: Northwind policy assistant with naive and hardened modes, seven controls, nine scenes, a 23-case golden set, cost comparison, traces, and record/replay for any OpenAI-compatible endpoint.
 - Learner guide: setup, walkthrough, how it works, eight exercises, command and config reference, troubleshooting, FAQ.

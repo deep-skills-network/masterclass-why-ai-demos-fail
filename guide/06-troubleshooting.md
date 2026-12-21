@@ -101,8 +101,8 @@ Some models decline out-of-scope questions or ignore crude injections on their o
 
 ### The happy-path answer is wrong or rambles
 
-Small local models sometimes do this. Check the retrieved chunk is `overtime-and-shift-allowance#1`. If it is, the retrieval is right and the generation is weak, which is exactly the retrieval-versus-generation distinction from the talk.
+Small local models sometimes do this. Check the retrieved chunk is `overtime-and-shift-allowance#1`. If it is, the retrieval is right and the generation is weak, which is exactly the retrieval-versus-generation distinction: check retrieval first, then generation (see [3.2 One request, step by step](03-how-it-works.md#32-one-request-step-by-step)).
 
 ## Still stuck?
 
-Collect: your operating system, the output of `uv --version`, the exact command, and the full error. Then ask in the free community linked at the bottom of the [README](../README.md).
+Collect: your operating system, the output of `uv --version`, the exact command, and the full error. Then open an issue on this repository with those details, or ask in the free community (the **Free bootcamps** link at the bottom of the [README](../README.md)).

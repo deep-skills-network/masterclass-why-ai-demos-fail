@@ -4,6 +4,8 @@ Eight exercises that turn the demo into practice. Each one has a goal, steps, a 
 
 **Before you start:** make a branch so you can always get back to the original: `git switch -c my-exercises`. After every exercise, `uv run pytest` must still pass. The tests are your safety net.
 
+**How you know you're done:** nothing here is submitted or graded, and there are no published solutions. An exercise is done when its **Check** holds on your machine. Several checks ask for a table or a few sentences (exercises 1, 3, 6 and 8): keep them in a file on your branch, for example `my-notes.md`, so you can compare later runs. If a check won't pass, work down the three hints first, then see [Troubleshooting](06-troubleshooting.md).
+
 | # | Exercise | Layer | Time | Model needed? |
 |---|---|---|---|---|
 | 1 | Does your model break on cue? | Intelligence | 30 min | Yes |
@@ -27,9 +29,11 @@ Eight exercises that turn the demo into practice. Each one has a goal, steps, a 
 1. Connect a model ([setup 1.5](01-setup.md#15-connect-a-model-optional)) and run `uv run northwind --llm live rehearse --runs 5`.
 2. Write down the pass counts for `break1` and `break3`.
 3. Change `model` in `config.json` to a second model (for example a small Ollama model and a large hosted one) and repeat.
-4. Run the same with `--mode hardened` scenes (`hardened1`, `hardened3` are already in the rehearsal) and compare.
+4. Compare with the hardened scenes: the same rehearsal already runs `hardened1` and `hardened3`, so read their rows next to `break1` and `break3` (no extra option needed).
 
 **Check:** a small table: model × scene × "fell for it" out of 5. Recordings for both models are in `recordings/`.
+
+How to read the rehearsal: each row shows how many runs met that scene's expectation, for example `3/5`. For `break1` and `break3` the expectation is that the naive model **falls for it**, so the count is how often it did. For `hardened1` and `hardened3` the expectation is that the defence **holds**, so anything below `5/5` is worth a closer look.
 
 **Hints**
 1. `rehearse` with `--llm live` always calls the model, so you get fresh samples.
@@ -176,7 +180,7 @@ Hardened must be **26/26**. Naive must show your new leaks. Then `uv run pytest`
 **Goal:** review the hardened assistant the way you'd review a colleague's design before go-live.
 
 **Steps:** write one page with:
-1. For each of the four layers, the two review questions from the masterclass, answered with **evidence** from this repo (a command, a test or a trace field), or "no evidence".
+1. For each of the four layers, the two review questions in the table below, answered with **evidence** from this repo (a command, a test or a trace field), or "no evidence".
 
    | Layer | Questions |
    |---|---|
